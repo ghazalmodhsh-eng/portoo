@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عمر الخالدي — مُطوّر واجهات & مصمم تفاعلي</title>
+<meta name="description" content="Portfolio احترافي — مُطوّر Front-End ومصمم تجارب تفاعلية. أصنع واجهات سريعة، سلسة، ولا تُنسى.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:title" content="عمر الخالدي — مُطوّر واجهات & مصمم تفاعلي">
+<meta property="og:description" content="أصنع تجارب رقمية سريعة وسلسة ولا تُنسى.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2308080a'/><text x='50' y='70' font-size='58' font-family='monospace' fill='%23e8ff37' text-anchor='middle'>K</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- ══════════════ PRELOADER ══════════════ -->
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <div class="preloader__brand">
+      <span class="preloader__mark">K/</span>
+      <span class="preloader__mark preloader__mark--ghost">OMAR</span>
+    </div>
+    <div class="preloader__line">
+      <span class="preloader__fill" id="preFill"></span>
+    </div>
+    <div class="preloader__meta">
+      <span id="preStatus">جاري تهيئة التجربة</span>
+      <span class="preloader__count" id="preCount">0</span>
+    </div>
+    <div class="preloader__words" id="preWords">
+      <span>DESIGN</span><span>MOTION</span><span>CODE</span><span>GSAP</span><span>EXP·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ OVERLAYS / FX ══════════════ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor cursor--dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor cursor--ring" id="cursorRing" aria-hidden="true">
+  <span class="cursor__label" id="cursorLabel">شاهد</span>
+</div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="site-header" id="siteHeader">
+  <a href="#hero" class="logo" data-link>
+    <span class="logo__dot"></span>
+    <span class="logo__text">OMAR<em>K</em></span>
+  </a>
+
+  <nav class="site-header__nav">
+    <a href="#about" data-link class="nav-link"><span class="nav-link__num">01</span>نبذة</a>
+    <a href="#services" data-link class="nav-link"><span class="nav-link__num">02</span>الخدمات</a>
+    <a href="#work" data-link class="nav-link"><span class="nav-link__num">03</span>الأعمال</a>
+    <a href="#process" data-link class="nav-link"><span class="nav-link__num">04</span>المسار</a>
+    <a href="#contact" data-link class="nav-link"><span class="nav-link__num">05</span>تواصل</a>
+  </nav>
+
+  <div class="site-header__right">
+    <span class="availability"><i class="availability__pulse"></i> متاح لمشروع — 2026</span>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false">
+      <span class="burger__bar"></span><span class="burger__bar"></span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════ MENU OVERLAY ══════════════ -->
+<div class="menu" id="menu">
+  <div class="menu__bg"></div>
+  <div class="menu__content">
+    <div class="menu__col">
+      <span class="menu__eyebrow">القائمة</span>
+      <ul class="menu__list">
+        <li><a href="#hero" data-link class="menu__link" data-cursor="الذهاب"><span class="menu__idx">01</span><span class="menu__txt">الرئيسية</span></a></li>
+        <li><a href="#about" data-link class="menu__link" data-cursor="الذهاب"><span class="menu__idx">02</span><span class="menu__txt">نبذة عني</span></a></li>
+        <li><a href="#services" data-link class="menu__link" data-cursor="الذهاب"><span class="menu__idx">03</span><span class="menu__txt">الخدمات</span></a></li>
+        <li><a href="#work" data-link class="menu__link" data-cursor="الذهاب"><span class="menu__idx">04</span><span class="menu__txt">الأعمال</span></a></li>
+        <li><a href="#process" data-link class="menu__link" data-cursor="الذهاب"><span class="menu__idx">05</span><span class="menu__txt">المسار</span></a></li>
+        <li><a href="#contact" data-link class="menu__link" data-cursor="الذهاب"><span class="menu__idx">06</span><span class="menu__txt">تواصل</span></a></li>
+      </ul>
+    </div>
+    <div class="menu__col menu__col--aside">
+      <div class="menu__aside-block">
+        <span class="menu__aside-label">البريد</span>
+        <a href="mailto:hello@omark.dev" class="menu__aside-val" data-magnetic>hello@omark.dev</a>
+      </div>
+      <div class="menu__aside-block">
+        <span class="menu__aside-label">الهاتف</span>
+        <a href="tel:+966500000000" class="menu__aside-val" data-magnetic>+966 50 000 0000</a>
+      </div>
+      <div class="menu__aside-block">
+        <span class="menu__aside-label">التوقيت</span>
+        <span class="menu__aside-val" id="menuClock">--:--:--</span>
+      </div>
+      <div class="menu__social">
+        <a href="#" data-magnetic>DRIBBBLE</a><a href="#" data-magnetic>GITHUB</a><a href="#" data-magnetic>LINKEDIN</a><a href="#" data-magnetic>X</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="page" id="page">
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__glow hero__glow--a"></div>
+      <div class="hero__glow hero__glow--b"></div>
+      <div class="hero__grid"></div>
+    </div>
+
+    <div class="hero__inner">
+      <div class="hero__top">
+        <span class="chip" data-reveal><i class="chip__dot"></i> مُطوّر Front-End — الرياض · عن بُعد</span>
+        <span class="chip chip--alt" data-reveal>منذ 2017</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="line" data-split="words">أصنع تجارب</span>
+        <span class="line line--accent" data-split="words">رقمية <em class="stroke">لا تُنسى</em></span>
+        <span class="line" data-split="words">بالكود والحركة</span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__desc" data-reveal>
+          عمر الخالدي — أُحوّل الأفكار المعقّدة إلى واجهات سريعة، دقيقة الحركة، ومبنية على أنظمة تصميم
+          قابلة للتوسّع. GSAP · React · WebGL · أداء أوّل.
+        </p>
+
+        <div class="hero__cta">
+          <a href="#work" class="btn btn--primary" data-link data-magnetic data-cursor="استكشف">
+            <span class="btn__fill"></span>
+            <span class="btn__label">شاهد الأعمال</span>
+            <svg class="btn__arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#contact" class="btn btn--ghost" data-link data-magnetic>
+            <span class="btn__label">لنبدأ مشروعاً</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__side">
+      <div class="hero__portrait" data-parallax="-14">
+        <img src="https://images.pexels.com/photos/40857888/pexels-photo-40857888.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=800" alt="بورتريه عمر الخالدي" class="hero__img">
+        <span class="hero__portrait-tag">OMAR / 01</span>
+      </div>
+    </div>
+
+    <div class="hero__scroll">
+      <span class="hero__scroll-txt">اسحب للأسفل</span>
+      <span class="hero__scroll-line"></span>
+    </div>
+
+    <div class="hero__marquee" dir="ltr">
+      <div class="marquee marquee--hero" id="heroMarquee">
+        <div class="marquee__track">
+          <span class="marquee__item">GSAP SCROLLTRIGGER</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item">CREATIVE DEVELOPER</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item">MOTION DESIGN</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item">INTERACTION</span><span class="marquee__sep">✦</span>
+          <span class="marquee__item">PERFORMANCE FIRST</span><span class="marquee__sep">✦</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ STATS ══════════════ -->
+  <section class="stats" id="stats">
+    <div class="stats__row">
+      <div class="stat" data-reveal>
+        <span class="stat__num"><span class="counter" data-to="128">0</span><em>+</em></span>
+        <span class="stat__lbl">مشروع مُسلَّم</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat__num"><span class="counter" data-to="9">0</span><em></em></span>
+        <span class="stat__lbl">سنوات خبرة</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat__num"><span class="counter" data-to="98">0</span><em>%</em></span>
+        <span class="stat__lbl">رضا العملاء</span>
+      </div>
+      <div class="stat" data-reveal>
+        <span class="stat__num"><span class="counter" data-to="17">0</span><em></em></span>
+        <span class="stat__lbl">جائزة وتكريم</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ ABOUT ══════════════ -->
+  <section class="about" id="about">
+    <div class="section-head">
+      <span class="section-head__idx" data-reveal>01 — نبذة</span>
+      <h2 class="section-head__title" data-split="words">مَن يقف خلف الشاشة؟</h2>
+    </div>
+
+    <div class="about__grid">
+      <div class="about__text">
+        <p class="lead" data-reveal>أنا عمر — مُطوّر واجهات ومصمم حركة. أعمل على المسافة بين <em>التصميم</em> و <em>الهندسة</em>، حيث تُولد التفاصيل التي تجعل الواجهة تتنفّس.</p>
+        <div class="about__cols">
+          <p class="body" data-reveal>بنيت أنظمة تصميم لشركات ناشئة ومؤسسات، وأطلقت واجهات تخدم ملايين الزيارات شهرياً. هدفي الثابت: حركة <strong>بلا تقطيع</strong>، زمن تحميل <strong>أقل من ثانية</strong>، وكود يُقرأ بعد سنتين بلا صداع.</p>
+          <p class="body" data-reveal>أعمل بـ GSAP و ScrollTrigger بمستوى متقدّم، مع React / Next.js و WebGL للطبقات البصرية. وأُهوَى تحويل الأرقام إلى تجربة: 60 إطاراً في الثانية، دائماً.</p>
+        </div>
+        <div class="about__tags" data-reveal>
+          <span>GSAP Master</span><span>React / Next</span><span>TypeScript</span><span>WebGL / Three</span><span>Design Systems</span><span>Figma</span><span>Node</span>
+        </div>
+      </div>
+
+      <div class="about__media" data-parallax="-10">
+        <div class="about__frame">
+          <img src="https://images.pexels.com/photos/29101876/pexels-photo-29101876.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="بيئة عمل" class="about__img">
+        </div>
+        <div class="about__card" data-parallax="14">
+          <span class="about__card-val">60 FPS</span>
+          <span class="about__card-lbl">حركة دائماً سلسة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SERVICES ══════════════ -->
+  <section class="services" id="services">
+    <div class="section-head section-head--split">
+      <div>
+        <span class="section-head__idx" data-reveal>02 — الخدمات</span>
+        <h2 class="section-head__title" data-split="words">ماذا أستطيع أن أُقدّم لك</h2>
+      </div>
+      <p class="section-head__note" data-reveal>أربع مساحات عمل أتقنها حتى آخر بكسل — من الفكرة الأولى حتى الإطلاق.</p>
+    </div>
+
+    <div class="services__grid" id="servicesGrid">
+      <article class="card" data-tilt data-reveal>
+        <span class="card__num">/01</span>
+        <h3 class="card__title">تطوير الواجهات</h3>
+        <p class="card__txt">واجهات نظيفة وسريعة بـ React / Next.js، مبنية على نظام مكوّنات قابل لإعادة الاستخدام، مع اختبارات ووصولية (a11y) من اليوم الأول.</p>
+        <ul class="card__list"><li>Next.js · TypeScript</li><li>SSR / ISR</li><li>Core Web Vitals</li></ul>
+      </article>
+
+      <article class="card card--accent" data-tilt data-reveal>
+        <span class="card__num">/02</span>
+        <h3 class="card__title">حركة وتفاعل</h3>
+        <p class="card__txt">سينمائية الحركة عبر GSAP و ScrollTrigger: تفاعلات مرتبطة بالتمرير، توقيتات دقيقة، وحركة تخدم الحكاية لا تُشوّشها.</p>
+        <ul class="card__list"><li>GSAP · ScrollTrigger</li><li>Lenis Smooth Scroll</li><li>WebGL / Shaders</li></ul>
+      </article>
+
+      <article class="card" data-tilt data-reveal>
+        <span class="card__num">/03</span>
+        <h3 class="card__title">أنظمة التصميم</h3>
+        <p class="card__txt">توكنات، مكوّنات، ووثائق حيّة تربط Figma بالكود — فريق واحد ولغة واحدة، وتسليم أسرع بـ 40%.</p>
+        <ul class="card__list"><li>Design Tokens</li><li>Storybook</li><li>Documentation</li></ul>
+      </article>
+
+      <article class="card" data-tilt data-reveal>
+        <span class="card__num">/04</span>
+        <h3 class="card__title">تحسين الأداء</h3>
+        <p class="card__txt">تدقيق شامل للسرعة: تقليل الحِمل، تحسين الرسوم، ونتيجة Lighthouse فوق 95 على الجوّال.</p>
+        <ul class="card__list"><li>Lighthouse 95+</li><li>Bundle Analysis</li><li>Image Pipeline</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ══════════════ WORK (HORIZONTAL) ══════════════ -->
+  <section class="work" id="work">
+    <div class="work__pin" id="workPin">
+      <div class="work__head">
+        <span class="section-head__idx">03 — الأعمال</span>
+        <h2 class="work__title">مختارات <em>مُتقنة</em></h2>
+        <p class="work__note">اسحب/مرّر أفقيّاً — 6 مشاريع مختارة</p>
+      </div>
+
+      <div class="work__track" id="workTrack" dir="ltr">
+        <article class="project" data-project>
+          <div class="project__media"><img src="https://images.pexels.com/photos/29506609/pexels-photo-29506609.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="NEBULA"></div>
+          <div class="project__meta">
+            <span class="project__idx">01</span>
+            <h3 class="project__name">NEBULA</h3>
+            <p class="project__type">منصة تجارة إلكترونية</p>
+            <div class="project__tags"><span>Next.js</span><span>Shopify</span><span>GSAP</span></div>
+          </div>
+        </article>
+
+        <article class="project" data-project>
+          <div class="project__media"><img src="https://images.pexels.com/photos/15303330/pexels-photo-15303330.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="AURA"></div>
+          <div class="project__meta">
+            <span class="project__idx">02</span>
+            <h3 class="project__name">AURA</h3>
+            <p class="project__type">نظام تصميم موحّد</p>
+            <div class="project__tags"><span>Figma</span><span>Tokens</span><span>Storybook</span></div>
+          </div>
+        </article>
+
+        <article class="project" data-project>
+          <div class="project__media"><img src="https://images.pexels.com/photos/18545010/pexels-photo-18545010.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="PULSE"></div>
+          <div class="project__meta">
+            <span class="project__idx">03</span>
+            <h3 class="project__name">PULSE</h3>
+            <p class="project__type">لوحة تحليلات فورية</p>
+            <div class="project__tags"><span>React</span><span>D3</span><span>WebSocket</span></div>
+          </div>
+        </article>
+
+        <article class="project" data-project>
+          <div class="project__media"><img src="https://images.pexels.com/photos/6727759/pexels-photo-6727759.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="VERTEX"></div>
+          <div class="project__meta">
+            <span class="project__idx">04</span>
+            <h3 class="project__name">VERTEX</h3>
+            <p class="project__type">جولات عقارية ثلاثية الأبعاد</p>
+            <div class="project__tags"><span>Three.js</span><span>GLSL</span><span>Next</span></div>
+          </div>
+        </article>
+
+        <article class="project" data-project>
+          <div class="project__media"><img src="https://images.pexels.com/photos/28551572/pexels-photo-28551572.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="ORBIT"></div>
+          <div class="project__meta">
+            <span class="project__idx">05</span>
+            <h3 class="project__name">ORBIT</h3>
+            <p class="project__type">تطبيق SaaS تعاوني</p>
+            <div class="project__tags"><span>TypeScript</span><span>tRPC</span><span>Framer</span></div>
+          </div>
+        </article>
+
+        <article class="project project--last" data-project>
+          <div class="project__media"><img src="https://images.pexels.com/photos/18545023/pexels-photo-18545023.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="FLUX"></div>
+          <div class="project__meta">
+            <span class="project__idx">06</span>
+            <h3 class="project__name">FLUX</h3>
+            <p class="project__type">هوية تفاعلية وإطلاق</p>
+            <div class="project__tags"><span>Motion</span><span>Brand</span><span>Launch</span></div>
+          </div>
+        </article>
+
+        <div class="work__cta">
+          <span>هل مشروعك هو التالي؟</span>
+          <a href="#contact" data-link data-magnetic data-cursor="ابدأ">لنتحدث →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ MARQUEE BIG ══════════════ -->
+  <section class="ticker" dir="ltr">
+    <div class="marquee marquee--big" id="bigMarquee">
+      <div class="marquee__track">
+        <span class="marquee__item">AVAILABLE FOR WORK</span><span class="marquee__sep">—</span>
+        <span class="marquee__item">CREATIVE FRONT-END</span><span class="marquee__sep">—</span>
+        <span class="marquee__item">GSAP POWERED</span><span class="marquee__sep">—</span>
+      </div>
+      <div class="marquee__track marquee__track--clone" aria-hidden="true">
+        <span class="marquee__item">AVAILABLE FOR WORK</span><span class="marquee__sep">—</span>
+        <span class="marquee__item">CREATIVE FRONT-END</span><span class="marquee__sep">—</span>
+        <span class="marquee__item">GSAP POWERED</span><span class="marquee__sep">—</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ PROCESS ══════════════ -->
+  <section class="process" id="process">
+    <div class="section-head">
+      <span class="section-head__idx" data-reveal>04 — المسار</span>
+      <h2 class="section-head__title" data-split="words">كيف يتشكّل العمل</h2>
+    </div>
+
+    <ol class="timeline" id="timeline">
+      <li class="step">
+        <span class="step__num">01</span>
+        <div class="step__body">
+          <h3 class="step__title">استكشاف</h3>
+          <p class="step__txt">جلسة عميقة لفهم السوق، المستخدم، والهدف التجاري. لا كود قبل الوضوح.</p>
+        </div>
+        <span class="step__time">أسبوع 1</span>
+      </li>
+      <li class="step">
+        <span class="step__num">02</span>
+        <div class="step__body">
+          <h3 class="step__title">تصميم</h3>
+          <p class="step__txt">هيكل ثم واجهات عالية الدقة في Figma، مع نموذج حركة مبكر لتجربة الإيقاع.</p>
+        </div>
+        <span class="step__time">أسبوع 2-3</span>
+      </li>
+      <li class="step">
+        <span class="step__num">03</span>
+        <div class="step__body">
+          <h3 class="step__title">بناء</h3>
+          <p class="step__txt">كود نظيف، مكوّنات قابلة لإعادة الاستخدام، و GSAP للحركة — مرحلة بعد مرحلة.</p>
+        </div>
+        <span class="step__time">أسبوع 4-7</span>
+      </li>
+      <li class="step">
+        <span class="step__num">04</span>
+        <div class="step__body">
+          <h3 class="step__title">إطلاق وقياس</h3>
+          <p class="step__txt">تحسين أداء، اختبارات على الأجهزة، ثم الإطلاق وتحليل السلوك لتحسين مستمر.</p>
+        </div>
+        <span class="step__time">أسبوع 8</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ══════════════ TESTIMONIALS ══════════════ -->
+  <section class="voices">
+    <div class="voices__rail" id="voicesRail">
+      <blockquote class="voice">
+        <p>“عمر لم يُنفّذ التصميم فقط — بَكّره وأعطاه روحاً. أداء الموقع صار أسرع بـ 3 أضعاف بعد إطلاقه.”</p>
+        <footer><strong>سارة منصور</strong><span>مديرة منتج — NEBULA</span></footer>
+      </blockquote>
+      <blockquote class="voice">
+        <p>“أدق مُطوّر تعاملت معه في مسائل الحركة. كل تفاعل مدروس ومقيس، بلا زوايا عشوائية.”</p>
+        <footer><strong>ليث حدّاد</strong><span>مدير إبداعي — STUDIO 9</span></footer>
+      </blockquote>
+      <blockquote class="voice">
+        <p>“سلّمنا نظام تصميم كامل بوثائق حيّة. توفّر علينا أشهر من العمل المتكرر.”</p>
+        <footer><strong>ريم الزهراني</strong><span>مؤسِّسة — ORBIT</span></footer>
+      </blockquote>
+      <blockquote class="voice">
+        <p>“تواصل صافٍ، تسليم في الوقت، وكود يُقرأ بلا تعب. هذا نادر في مجالنا.”</p>
+        <footer><strong>ماجد العتيبي</strong><span>CTO — VERTEX</span></footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ══════════════ CONTACT ══════════════ -->
+  <section class="contact" id="contact">
+    <div class="contact__bg"></div>
+    <div class="contact__inner">
+      <span class="section-head__idx" data-reveal>05 — تواصل</span>
+      <h2 class="contact__title" data-split="words">عندك فكرة؟ <em>لنُنفّذها</em></h2>
+      <p class="contact__sub" data-reveal>أردّ على الرسائل خلال 24 ساعة. أخبرني عن المشروع، الميزانية، والموعد المستهدف.</p>
+
+      <a href="mailto:hello@omark.dev" class="contact__mail" data-magnetic data-cursor="أرسل">
+        <span class="contact__mail-txt">hello@omark.dev</span>
+        <span class="contact__mail-ghost" dir="ltr">hello@omark.dev</span>
+      </a>
+
+      <div class="contact__links">
+        <a href="#" data-magnetic data-cursor="زيارة">GITHUB</a>
+        <a href="#" data-magnetic data-cursor="زيارة">DRIBBBLE</a>
+        <a href="#" data-magnetic data-cursor="زيارة">LINKEDIN</a>
+        <a href="#" data-magnetic data-cursor="زيارة">BEHANCE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <span class="footer__mark">OMAR K.</span>
+      <span class="footer__city">الرياض · <span id="footerClock">--:--</span></span>
+    </div>
+    <div class="footer__base">
+      <span>© <span id="year">2026</span> — جميع الحقوق محفوظة</span>
+      <span class="footer__made">مبني بـ HTML · CSS · GSAP · ❤</span>
+      <a href="#hero" data-link data-magnetic>↑ للأعلى</a>
+    </div>
+  </footer>
+</main>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
